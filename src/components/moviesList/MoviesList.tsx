@@ -1,18 +1,17 @@
 // тримує масив фільмів і передає їх для відображення.
-
 import { useEffect, useState } from "react";
 import type { IMovie } from "../../models/IMovie.ts";
 import type { IGenre } from "../../models/IGenre.ts";
-import { getMoviesPage, getGenresMovie } from "../../service/api.sevice.tsx";
+import {getMoviesPage, getGenresMovie, } from "../../service/api.sevice.tsx";
 import './MoviesList.css'
 import PaginationComponent from "../../pagination/PaginationComponent.tsx";
-import {useSearchParams} from "react-router-dom";
 import MoviesListCard from "../moviesListCard/MoviesListCard.tsx";
+import {useSearchParams} from "react-router-dom";
 
 export const MoviesList = () => {
 
     const [query]=useSearchParams({page:'1'});
-
+    //
     const [movies, setMovies] = useState<IMovie[]>([]);
 
     const [genres, setGenres] = useState<IGenre[]>([]);
@@ -71,7 +70,7 @@ export const MoviesList = () => {
                     />
                 )
             }
-            <PaginationComponent/>
+            <PaginationComponent />
         </div>
     );
 };

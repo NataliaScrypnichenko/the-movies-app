@@ -21,16 +21,16 @@ export const apiService = axios.create({
     },
 });
 
-//Отримаю фільми з конкретної сторінки
+//Отримаю фільми з конкретної сторінки  //{data:{results}}
 export const getMoviesPage = async (page: number): Promise<IMovie[]>  => {
     const {data:{results}} = await apiService.get<IResponseMovieBases>(`/discover/movie?page=${page}`);
-    return  results
+    return results
 };
-
-// export const getMovie= async (): Promise<IMovie[]> => {
-//     const {data:{results}} = await apiService.get<IResponseMovieBases>(`/discover/movie/`);
-//     return  results
-// }
+// // Отримую першу сторінку фільмів
+// export const getMovie= async (): Promise<IResponseMovieBases> => {
+//     const {data} = await apiService.get<IResponseMovieBases>(`/discover/movie/`);
+//     return  data
+// };
 
 // получити окремий фільм
 export const getMovieById = async (id:number):Promise<IMovieDetails> => {
@@ -96,9 +96,9 @@ export const getMoviesByGenre = async (id: number,page:number):
 //    return data;
 // };
 
-//Тут Axios сам формує URL і кодує параметри.
-export const searchMovie = async (query: string): Promise<IResponseMovieBases> => {
+//Тут Axios сам формує URL
+export const searchMovie = async (query: string, page:number): Promise<IResponseMovieBases> => {
     const {data} = await apiService.get<IResponseMovieBases>
-    ('/search/movie', {params: {query: query}});
+    ( `/search/movie?query=${query}&page=${page}`);
     return data;
 };
